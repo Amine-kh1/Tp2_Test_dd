@@ -12,6 +12,8 @@ import java.net.URISyntaxException;
 import java.util.Locale;
 import java.util.Scanner;
 import java.net.URI;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 
 public class MeteoTool {
     @Tool("""
@@ -83,6 +85,56 @@ public class MeteoTool {
             // En cas d'erreur, on considère qu'on ne peut pas déterminer la météo
             throw new RuntimeException("Erreur lors de la récupération de la météo pour ("
                     + latitude + ", " + longitude + ") : " + e.getMessage());
+        } catch (URISyntaxException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Tool("Retourne la latitude et la longitude d'une ville donnée par son nom. Utiliser ces coordonnées pour appeler l'outil météo.")
+    public double[] getCoordonnees(@P(value="Nom de la ville", name="ville") String ville) {
+        try {
+            String baseUrl = "https://geocoding-api.open-meteo.com/v1/search?name=";
+            String encodedVille = URLEncoder.encode(ville, StandardCharsets.UTF_8);
+            String apiUri = baseUrl + encodedVille;
+
+            HttpURLConnection connection = (HttpURLConnection) new URI(apiUri).toURL().openConnection();
+            connection.setRequestMethod("GET");
+
+            Scanner scanner = new Scanner(connection.getInputStream(), StandardCharsets.UTF_8);
+            String response = scanner.useDelimiter("\\A").next();
+            scanner.close();
+
+//            System.out.println("Réponse de l'API de géocodage : " + response);
+
+            // Parser la réponse JSON qui a le format suivant :
+            // (On prend la première correspondance trouvée pour la ville et on retourne ses coordonnées)
+            // {
+            //  "results": [
+            //    {
+            //      "id": 3169070,
+            //      "name": "Rome",
+            //      "latitude": 41.89193,
+            //      "longitude": 12.51133,
+            Gson gson = new Gson();
+            JsonObject jsonResponse = gson.fromJson(response, JsonObject.class);
+
+            // Récupérer le tableau "results"
+            if (jsonResponse.has("results")) {
+                JsonArray results = jsonResponse.getAsJsonArray("results");
+
+                if (!results.isEmpty()) {
+                    // Récupérer le 1er élément du tableau results
+                    JsonObject premierResultat = results.get(0).getAsJsonObject();
+
+                    double latitude = premierResultat.get("latitude").getAsDouble();
+                    double longitude = premierResultat.get("longitude").getAsDouble();
+                    return new double[]{latitude, longitude};
+                }
+            }
+
+            throw new RuntimeException("Aucune coordonnée trouvée pour la ville : " + ville);
+        } catch (IOException e) {
+            throw new RuntimeException("Erreur lors de la récupération des coordonnées pour la ville : " + ville, e);
         } catch (URISyntaxException e) {
             throw new RuntimeException(e);
         }
