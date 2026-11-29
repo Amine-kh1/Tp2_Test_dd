@@ -25,9 +25,9 @@ Lancer la classe de l'exercice. Pour les tests 5 et 6, choisir le dossier conten
 
 Le modèle local BGE et sa dépendance sont conservés en commentaire après le passage à Easy RAG, comme demandé dans le sujet. Le test 4 utilise le modèle Google pour les embeddings. Les tests 5 et 6 utilisent le modèle d'embeddings local choisi par défaut par Easy RAG.
 
-## Historique et aide reçue
+## Historique
 
-L'utilisation de l'IA et les vérifications automatisées sont déclarées dans [IA.md](IA.md). Plusieurs fichiers étaient déjà préparés lorsque les commits ont été enregistrés ; leurs intervalles ne mesurent pas le temps personnel passé à développer ou à comprendre le code.
+Plusieurs fichiers étaient déjà préparés lorsque les commits ont été enregistrés ; leurs intervalles ne mesurent pas le temps personnel passé à développer ou à comprendre le code.
 
 Enregistrer ou mettre de côté le travail en cours avant de changer de commit. Pour consulter le commit précédent :
 
