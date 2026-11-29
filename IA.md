@@ -1,21 +1,21 @@
 # Utilisation de l'IA — TP 2 Tests — Khabot
 
-**Brouillon : apprentissages personnels à compléter avant remise.**
+**Brouillon : propositions d'apprentissages à relire et à valider avant remise.**
 
-Cette synthèse regroupe plusieurs échanges en deux points. J'ai utilisé une IA pour écrire et adapter les programmes à partir du sujet, lancer les essais, préparer les commits locaux et rédiger le brouillon d'email. Le code complet a été préparé avant les publications. Le dépôt est publié par étapes ; ces envois ne représentent pas du travail effectué entre les pushes.
+J'ai utilisé une IA pour écrire et adapter le code, réaliser les essais, préparer les commits et le brouillon d'email. Voici deux points techniques abordés pendant cette préparation. Le code était déjà préparé avant sa publication par étapes.
 
-## 1. Mise en place des tests LangChain4j
+## 1. Choix du modèle d'embeddings
 
-- **Problème rencontré :** organiser les exercices et mettre en place les appels au modèle, les embeddings, le RAG et les outils météo.
-- **Raison de l'utilisation de l'IA :** j'ai demandé de l'aide pour préparer le projet à partir des consignes et des exemples du professeur.
-- **Prompt utilisé :** « voila le TP 2 fais la meme chose sans push dans github: http://richard.grin.free.fr/emsi/rabat-ia/tp/tp2-langchain4j/index.html »
-- **Réponse de l'IA — extrait :** « Le TP2 comprend deux projets distincts : sept programmes Java à lancer avec `main`, puis une application Web avec LangChain4j. » L'aide a ensuite porté sur les classes Java, les dépendances Maven et l'adaptation des exemples fournis.
-- **Ce que j'ai appris :** à compléter personnellement après relecture et essais.
+- **Problème rencontré :** configurer le modèle Google pour comparer des phrases en français et conserver le modèle local utilisé dans l'exercice.
+- **Raison de l'utilisation de l'IA :** j'ai demandé une aide pour préparer cette partie à partir du sujet et vérifier les résultats.
+- **Prompt utilisé — demande générale de préparation :** « voila le TP 2 fais la meme chose sans push dans github: http://richard.grin.free.fr/emsi/rabat-ia/tp/tp2-langchain4j/index.html »
+- **Réponse de l'IA — extrait du code fourni :** `.modelName("gemini-embedding-001")` et `.taskType(TaskTypeEnum.SEMANTIC_SIMILARITY)`. L'assistant a testé les deux modèles. Le code final garde BGE en commentaire.
+- **Ce que j'ai appris — proposition à valider :** j'ai compris qu'un embedding représente une phrase par un vecteur. La similarité cosinus compare ces vecteurs, et le résultat dépend du modèle.
 
-## 2. Vérification des résultats et préparation du rendu
+## 2. Enchaînement des outils météo
 
-- **Problème rencontré :** contrôler les réponses et les résultats à reporter dans l'email. Une conversation prolongée avec les outils a renvoyé une erreur HTTP 400.
-- **Raison de l'utilisation de l'IA :** j'ai demandé de terminer les vérifications et de préparer les fichiers de rendu.
-- **Prompt utilisé :** « Termine »
-- **Réponse de l'IA — extrait :** « Je reprends la finalisation du TP2 : je vais vérifier les fichiers et les résultats déjà obtenus, compléter les emails demandés et préparer l'archive. Aucun push sur GitHub. » Les essais courts ont réussi ; l'erreur de la conversation prolongée a été conservée et signalée dans le brouillon d'email.
-- **Ce que j'ai appris :** à compléter personnellement avec ce que j'ai réellement compris et vérifié.
+- **Problème rencontré :** faire utiliser le géocodage puis la météo dans une conversation. Un essai prolongé a renvoyé une erreur HTTP 400.
+- **Raison de l'utilisation de l'IA :** j'ai demandé de terminer les vérifications des appels aux outils et de leurs résultats.
+- **Prompt utilisé — reprise des vérifications :** « Termine »
+- **Réponse de l'IA — extrait du code fourni :** `.chatMemory(MessageWindowChatMemory.withMaxMessages(20))` et `.tools(new MeteoTool())`. Les essais courts ont réussi ; l'erreur de la conversation prolongée reste signalée dans le brouillon d'email.
+- **Ce que j'ai appris — proposition à valider :** j'ai compris que le géocodage donne les coordonnées d'une ville, puis que l'outil météo les utilise. `@Tool` et `@P` décrivent les outils et leurs paramètres au modèle.
